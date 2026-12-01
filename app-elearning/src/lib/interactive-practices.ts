@@ -1012,7 +1012,7 @@ export const INTERACTIVE_PRACTICES: InteractivePractice[] = [
     hints: [
       { id: "h1", content: "La app funciona para ti, así que el problema no está en la app sino en lo que tiene —o no tiene— la otra persona." },
       { id: "h2", content: "Para usar una Model-Driven, una persona necesita permisos sobre las tablas (un rol) y que la app esté compartida con ella." },
-      { id: "h3", content: "Asigna un rol de seguridad a Luis (Settings > Security > Users > Manage Roles) y comparte la app con él." },
+      { id: "h3", content: "Asigna un rol de seguridad a Luis (Admin Center > tu ambiente > Settings > Users + permissions > Users > Manage security roles) y comparte la app con él (Apps > ... > Share)." },
     ],
     relatedModuleIds: [4],
     relatedLabIds: ["LAB-004"],

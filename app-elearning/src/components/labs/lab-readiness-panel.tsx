@@ -13,9 +13,8 @@ interface LabReadinessPanelProps {
 }
 
 export function LabReadinessPanel({ readiness }: LabReadinessPanelProps) {
+  // Producto y rol ya salen en la cabecera del lab: aquí solo lo que hace falta preparar.
   const rows: Array<{ label: string; value: string }> = [
-    { label: "Producto / licencia", value: readiness.product },
-    { label: "Rol requerido", value: readiness.role },
     { label: "Ambiente requerido", value: readiness.environment },
     { label: "Datos requeridos", value: readiness.data },
     { label: "Evidencia mínima", value: readiness.evidence },

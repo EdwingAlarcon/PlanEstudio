@@ -26,9 +26,9 @@ const FEATURED_ARTIFACTS = [
     icon: FileCheck2,
   },
   {
-    href: "/labs/lab-60-proyecto-integrador-servicio-postventa",
+    href: "/labs/lab-62-capstone-consultor-funcional-proyecto-completo",
     title: "Proyecto integrador",
-    description: "Capstone evaluable de servicio postventa D365.",
+    description: "Capstone del consultor funcional: un proyecto completo de punta a punta.",
     icon: FlaskConical,
   },
 ];

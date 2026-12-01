@@ -173,7 +173,7 @@ El curso forma **consultores funcionales de Power Platform**; desarrollo y Dynam
 aligerar y delegó la decisión). `src/lib/main-path.ts` lista los módulos opcionales (13, 19, 20, 23-25, 27, 28, 30, 34):
 no cuentan para progreso, certificado, siguiente paso, simulador del nivel, camino ni trofeos; los labs equivalentes
 llevan `optional: true`. Quedan 31 módulos y 12 labs exigidos en los niveles 1 a 4. No borrar ni renumerar. Los módulos
-de la ruta principal deben quedar en unas 2.000-2.500 palabras de flujo (hechos: Módulos 1, 2 y 3; el 2 algo más largo porque los Módulos 3 a 7 construyen sobre su tabla; patrón de recorte en PROPUESTA §17.1, Módulos 2 y 3 en §17.2 y §17.3); no añadir contenido
+de la ruta principal deben quedar en unas 2.000-2.500 palabras de flujo (hechos: Módulos 1 a 4; el 2 algo más largo porque los Módulos 3 a 7 construyen sobre su tabla; patrón de recorte en PROPUESTA §17.1, Módulos 2 a 4 en §17.2-§17.4); no añadir contenido
 nuevo sin que el usuario lo pida (P5 de Copilot Studio en pausa). Detalle en `PROPUESTA_FASES_APRENDER_HACIENDO.md` §17.
 
 ## Mantenimiento vigente — 2026-11-11

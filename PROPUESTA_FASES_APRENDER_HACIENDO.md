@@ -1700,6 +1700,20 @@ Módulo 7, en la pista 3 de IP-APP-007 y en la explicación del quiz; el `Defaul
 la lista; volver del detalle en modo lectura; dónde asignarse solicitudes para el reto. Sin verificar en el tenant: el
 valor inicial de `Default` del Text input clásico.
 
+### 17.4 Recorte del Módulo 4 (2026-12-01)
+
+De unas 5.400 a unas 3.500 palabras (unas 2.000 de flujo hasta el reto). BPF y roles siguen en la profundización
+plegada (Prácticas 4.2 y 4.3, que citan los Labs 04 y 09); se conservan Paso 3.3 (lo cita el Módulo 8) y la página
+Contact (Módulo 5). Conceptos: añadida la diferencia entre vista de sistema y personal, que el quiz preguntaba. Criterios
+reescritos para el Núcleo (siguen siendo 8; BPF y roles salen, la regla de negocio y el reto entran). Quiz sin cambios.
+Prueba simulada (un evaluador sin contexto; simulación, no una persona real): 11 hallazgos aplicados, entre ellos las dos
+pantallas del diseñador de gráficos (**Next** y **Apply**, según Learn), un paso para probar la regla, crear el grupo en el
+área elegida y FetchXML, que el Módulo 5 da por visto. Fuera del módulo: la pista 3 de IP-TRB-004 usa ahora la ruta del
+Admin Center y el Módulo 9 ya no da por hecho el BPF opcional.
+
+En la misma tanda: `/labs` destaca el capstone de consultor funcional (LAB-62) en lugar del de Dynamics 365 (LAB-60) y
+el panel "Antes de empezar" del lab ya no repite producto y rol, que salen en la cabecera.
+
 ## 18. Pulido de la interfaz (2026-11-27)
 
 Con el plugin `unslop` (diagnóstico de 9 pantallas): poco "aspecto de IA", pero cada pantalla decía demasiado y repetía.
