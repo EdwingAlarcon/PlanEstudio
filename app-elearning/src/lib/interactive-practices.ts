@@ -283,7 +283,7 @@ export const INTERACTIVE_PRACTICES: InteractivePractice[] = [
     multiple: false,
     options: [
       { id: "manual", label: "Manually trigger a flow", consequence: "Depende de una acción humana y no responde a creación de filas.", score: 0 },
-      { id: "dataverse-added", label: "When a row is added", consequence: "Responde al evento exacto en Dataverse.", score: 1 },
+      { id: "dataverse-added", label: "When a row is added, modified or deleted (Change type: Added)", consequence: "Responde al evento exacto en Dataverse.", score: 1 },
       { id: "recurrence", label: "Recurrence cada hora", consequence: "Puede funcionar con retraso, pero agrega complejidad y polling.", score: 0.4 },
       { id: "email", label: "When a new email arrives", consequence: "No corresponde si la fuente oficial es Dataverse.", score: 0 },
     ],
@@ -291,7 +291,7 @@ export const INTERACTIVE_PRACTICES: InteractivePractice[] = [
     hints: [
       { id: "h1", content: "El evento nace en Dataverse, no en correo ni en un usuario." },
       { id: "h2", content: "Busca el trigger que reacciona a una fila creada." },
-      { id: "h3", content: "Usa When a row is added." },
+      { id: "h3", content: "Usa When a row is added, modified or deleted, con Change type Added." },
     ],
     relatedModuleIds: [5],
     relatedLabIds: ["LAB-005"],

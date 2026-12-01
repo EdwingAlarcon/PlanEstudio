@@ -765,15 +765,15 @@
     },
     {
       type: "single",
-      prompt: "Necesitas reintentar consultar una carpeta de SharePoint hasta que aparezca un archivo generado por otro sistema, con un máximo de 10 intentos. ¿Qué construcción del flujo encaja mejor?",
+      prompt: "Un flujo programado usa List rows sobre Solicitudes TI y debe traer solo las que están en Estado Nueva. Estado es una columna Choice. ¿Qué escribes en Filter rows?",
       options: [
-      "Do Until",
-      "Switch",
-      "Approval",
-      "Child flow"
+      "sit_estado eq 723500000, con el número de la opción Nueva que viste en los raw outputs de una ejecución",
+      "sit_estado eq 'Nueva', con el texto de la etiqueta",
+      "Nada: se filtra después con una Condition dentro de un Apply to each",
+      "Estado = Nueva, igual que en Power Fx"
       ],
       answer: [0],
-      explanation: "Do Until permite repetir acciones hasta cumplir una condición o alcanzar un límite de iteraciones, exactamente lo que requiere la espera controlada del archivo. Switch y Approval responden a otros patrones, y Child flow es para reutilización, no para polling."
+      explanation: "En Filter rows se escribe OData con el nombre interno de la columna, y una Choice se compara con el número de su opción, que depende del Publisher: por eso se lee de los raw outputs de una ejecución. El texto de la etiqueta no sirve, la sintaxis de Power Fx no es OData, y filtrar después trae todas las filas para descartar la mayoría."
     },
     {
       type: "single",

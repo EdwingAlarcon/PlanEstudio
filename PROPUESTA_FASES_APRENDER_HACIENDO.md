@@ -1714,6 +1714,17 @@ Admin Center y el Módulo 9 ya no da por hecho el BPF opcional.
 En la misma tanda: `/labs` destaca el capstone de consultor funcional (LAB-62) en lugar del de Dynamics 365 (LAB-60) y
 el panel "Antes de empezar" del lab ya no repite producto y rol, que salen en la cabecera.
 
+### 17.5 Recorte del Módulo 5 (2026-12-01)
+
+De 7.677 a unas 4.900 palabras (unas 2.450 de flujo hasta el reto; aprobaciones, Try/Catch y PAD siguen en la
+profundización plegada, Prácticas 5.3-5.5, que cita el Lab 05). Conceptos y glosario unidos en una lista; la tabla de
+problemas de la Práctica 5.2 pasó a Errores Comunes (que antes eran genéricos). Criterios reescritos para el Núcleo
+(siguen siendo 9; aprobación, Scopes, integración con Power Apps, flujo Desktop y cálculo de costo salen). Quiz: la
+pregunta de `Do Until`, que no se enseñaba, pasa a filtrar una Choice por su número en Filter rows. Prueba simulada (un
+evaluador sin contexto; simulación, no una persona real): 9 hallazgos aplicados, entre ellos que las solicitudes de la
+5.1 sin Fecha Solicitud rompían la expresión de ticks de la 5.2, la secuencia completa de **Test** y el plan B del botón
+**</>**. La opción y la pista 3 de IP-PA-001 nombran ahora el trigger real (**When a row is added, modified or deleted**).
+
 ## 18. Pulido de la interfaz (2026-11-27)
 
 Con el plugin `unslop` (diagnóstico de 9 pantallas): poco "aspecto de IA", pero cada pantalla decía demasiado y repetía.
