@@ -475,15 +475,15 @@
   3: [
     {
       type: "single",
-      prompt: "Una Canvas App carga catálogos compartidos y variables globales una sola vez al abrirse. Además, cada pantalla debe refrescar un filtro local cuando el usuario navega a ella. ¿Cómo distribuyes la lógica?",
+      prompt: "Tu botón Guardar tiene SubmitForm(frmNueva); Navigate(scrInicio). Un usuario deja vacía una columna requerida: la app vuelve a la lista sin error y el registro no existe. ¿Dónde debe ir el Navigate?",
       options: [
-      "Todo en OnVisible de cada pantalla",
-      "Catálogos globales en App.OnStart y lógica específica de pantalla en OnVisible",
-      "Todo en App.OnStart, incluso la lógica visual de cada pantalla",
-      "Toda la lógica en el botón de navegación"
+      "En la propiedad OnSuccess del formulario",
+      "Antes del SubmitForm, en el mismo botón",
+      "En el OnVisible de la pantalla de lista",
+      "En el DefaultMode del formulario"
       ],
-      answer: [1],
-      explanation: "App.OnStart es apropiado para inicialización global y OnVisible para comportamiento que debe ejecutarse al entrar a una pantalla específica. Poner todo en un solo lugar vuelve la app menos predecible y dificulta mantenimiento."
+      answer: [0],
+      explanation: "SubmitForm no espera a saber si el guardado funcionó: la línea siguiente se ejecuta de inmediato. OnSuccess solo se ejecuta cuando Dataverse confirmó el guardado. Con un campo requerido vacío el formulario no envía nada y marca el campo; OnFailure avisa si Dataverse rechaza el guardado. DefaultMode solo fija el modo del formulario."
     },
     {
       type: "single",
@@ -499,39 +499,39 @@
     },
     {
       type: "single",
-      prompt: "El usuario edita una solicitud existente en un formulario flexible con varios controles sueltos y debes guardar solo algunos campos sin usar EditForm. ¿Qué función encaja mejor?",
+      prompt: "Escribes una fórmula en Items de una Gallery conectada a Dataverse y el editor la subraya con una línea azul. ¿Qué te está avisando?",
       options: [
-      "Collect()",
-      "Patch()",
-      "Navigate()",
-      "LookUp()"
+      "Que la fórmula no es delegable: la app solo revisará los primeros registros (500 por defecto) y puede dejar fuera resultados",
+      "Que la fórmula tiene un error de sintaxis y la app no se puede guardar",
+      "Que falta publicar la app",
+      "Que la tabla no tiene permisos de lectura"
       ],
-      answer: [1],
-      explanation: "Patch permite crear o actualizar registros especificando exactamente qué campos enviar, incluso sin usar controles de formulario. Collect agrega elementos a una colección o origen, mientras Navigate y LookUp no persisten cambios."
+      answer: [0],
+      explanation: "La línea azul es la advertencia de delegación: Dataverse no puede resolver esa fórmula en el servidor, así que la app filtra sobre los primeros 500 registros (ampliable a 10.000). Un error de sintaxis se marca en rojo, y publicar o los permisos no producen esa advertencia."
     },
     {
       type: "multi",
-      prompt: "Una app de inventario debe seguir funcionando temporalmente sin conexión para capturar conteos en campo. ¿Qué DOS enfoques son adecuados en Canvas Apps?",
+      prompt: "Cada técnico debe ver en la app solo las solicitudes asignadas a él, y no debe poder leer las de los demás. ¿Qué DOS cambios son correctos?",
       options: [
-      "Cargar datos a colecciones locales y usar SaveData/LoadData para conservarlos en el dispositivo",
-      "Depender de LookUp en tiempo real al origen para cada interacción sin caché local",
-      "Registrar cambios en una colección local y sincronizarlos con Patch cuando vuelva la conectividad",
-      "Guardar el estado offline en una variable de contexto sin persistencia y reiniciar la app"
+      "Filtrar Items de la Gallery comparando el correo del usuario asignado con User().Email",
+      "Poner Visible = false en las filas que no son del técnico",
+      "Limitar con roles de seguridad de Dataverse qué solicitudes puede leer cada técnico",
+      "Crear una copia de la app para cada técnico"
       ],
       answer: [0, 2],
-      explanation: "Las colecciones locales junto con SaveData/LoadData permiten trabajar offline y luego sincronizar con el origen cuando haya red. Consultar cada vez al origen o depender solo de variables en memoria pierde resiliencia y datos al cerrar la app."
+      explanation: "El filtro en Items hace que la app traiga y muestre solo lo del técnico; la seguridad real la dan los roles de Dataverse, porque un filtro en la app no impide leer los datos por otra vía. Ocultar filas deja los datos cargados, y una app por técnico no escala."
     },
     {
       type: "single",
-      prompt: "Tienes una galería de pedidos filtrados y al seleccionar una fila debes obtener un único registro detallado para otra pantalla. ¿Qué función suele ser la más adecuada?",
+      prompt: "Al tocar una fila de la galería de pedidos necesitas traer, de la tabla Clientes, el único cliente de ese pedido para mostrarlo en otra pantalla. ¿Qué función encaja mejor?",
       options: [
-      "Filter(Pedidos, Id = galPedidos.Selected.Id)",
-      "LookUp(Pedidos, Pedido = galPedidos.Selected.Pedido)",
-      "Collect(Pedidos, galPedidos.Selected)",
-      "UpdateContext({ Pedido: Pedidos })"
+      "Filter(Clientes, Codigo = galPedidos.Selected.CodigoCliente)",
+      "LookUp(Clientes, Codigo = galPedidos.Selected.CodigoCliente)",
+      "Search(Clientes, galPedidos.Selected.CodigoCliente, Codigo)",
+      "Navigate(Clientes, ScreenTransition.Cover)"
       ],
       answer: [1],
-      explanation: "LookUp está pensado para devolver un solo registro que cumpla una condición, por lo que encaja en escenarios de detalle. Filter devuelve una tabla, mientras Collect y UpdateContext no realizan la consulta deseada al origen."
+      explanation: "LookUp devuelve un solo registro, el primero que cumple la condición. Filter y Search devuelven una tabla, aunque tenga una sola fila, y Navigate solo cambia de pantalla. Si el registro que necesitas es la propia fila tocada, basta con galPedidos.Selected."
     },
     {
       type: "single",

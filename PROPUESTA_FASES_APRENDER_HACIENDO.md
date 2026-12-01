@@ -1685,6 +1685,21 @@ cambios. Prueba simulada (un evaluador sin contexto; simulación, no una persona
 Choice y no Choices, dónde está Edit filters, nombre y Type de la regla, entre otros). Sin verificar de nuevo en Learn.
 Pendiente menor: el Módulo 4 llama **Multiple lines of text** al tipo que el Módulo 2 llama **Multiline Text**.
 
+### 17.3 Recorte del Módulo 3 (2026-12-01)
+
+De 5.645 a unas 3.200 palabras: unas 2.200 de flujo hasta el reto, más la profundización opcional (plegada, sin cambios
+salvo que su filtro por estado va ahora dentro del `Search`) y el cierre. La mini-guía de Power Fx y el vocabulario se
+unieron en una tabla de "fórmulas que vas a escribir hoy"; el código de guardar se juntó en un bloque. Añadido: **Paso 5,
+guardar y publicar** (un criterio lo pedía y ningún paso lo cumplía). Criterios reescritos para que el Núcleo los cumpla
+(siguen siendo 8; "Collection con CRUD" y "compartida con otro usuario" salen, las colecciones están en el Módulo 7).
+Quiz: 3 preguntas reescritas (OnStart/OnVisible, Patch y SaveData no se enseñaban; ahora OnSuccess, línea azul de
+delegación y filtro por usuario frente a roles) y la de `LookUp` cambiada a "traer un registro de otra tabla". Prueba
+simulada (un evaluador sin contexto; simulación, no una persona real): 8 hallazgos aplicados, entre ellos que **OnFailure
+no se ejecuta con un campo requerido vacío** (según Learn, `SubmitForm` no envía y marca el campo), corregido también en el
+Módulo 7, en la pista 3 de IP-APP-007 y en la explicación del quiz; el `Default` del Text input clásico, que puede vaciar
+la lista; volver del detalle en modo lectura; dónde asignarse solicitudes para el reto. Sin verificar en el tenant: el
+valor inicial de `Default` del Text input clásico.
+
 ## 18. Pulido de la interfaz (2026-11-27)
 
 Con el plugin `unslop` (diagnóstico de 9 pantallas): poco "aspecto de IA", pero cada pantalla decía demasiado y repetía.

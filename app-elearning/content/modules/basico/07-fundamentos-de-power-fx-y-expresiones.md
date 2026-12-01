@@ -115,7 +115,7 @@ Completa primero los ejercicios 7.1.1, 7.1.2, 7.2.1, 7.3.1 y 7.5.1. Con eso tend
 > 1. **Filtro de categoría:** **Insert** > `Drop down`. Nómbralo `drpFiltroCategoria`.
 >     - `Items`: `Distinct('Solicitudes TI', Categoría)`. `Distinct` devuelve cada categoría **una sola vez**, en una columna llamada `Value`. Ojo: solo lista las categorías que ya aparecen en al menos una solicitud; si una categoría no se ha usado nunca, no sale en la lista. Además `Distinct` no se delega (ver Microlección 4), algo que no importa con tus pocos datos de prueba.
 >     - `AllowEmptySelection`: `true`, para poder dejar el filtro vacío ("todas las categorías"). Si la propiedad `Default` tiene algo escrito, bórralo.
-> 2. **Filtro de estado:** si hiciste la Práctica 3.2 ya tienes `drpEstado`. Si no, inserta otro `Drop down`, nómbralo `drpEstado`, pon en `Items` `Distinct('Solicitudes TI', Estado)` y en `AllowEmptySelection` `true`.
+> 2. **Filtro de estado:** si hiciste la Práctica 3.2 (opcional) ya tienes `drpEstado`. Si no, inserta otro `Drop down`, nómbralo `drpEstado`, pon en `Items` `Distinct('Solicitudes TI', Estado)` y en `AllowEmptySelection` `true`.
 > 3. **Filtro de fecha:** **Insert** > `Date picker`. Nómbralo `dtpDesde`. En su propiedad `DefaultDate` escribe `Blank()`. **Por qué:** un Date picker nuevo empieza con la fecha de **hoy**; con eso, el filtro "desde esta fecha" escondería todas las solicitudes anteriores a hoy y la lista se vería casi vacía. Con `Blank()` el filtro arranca apagado hasta que elijas una fecha.
 >
 > Los nombres son distintos a propósito: `drpFiltroCategoria` es el filtro de la lista. La Categoría que se escribe en el formulario es otro control, dentro de `frmNueva`.
@@ -156,7 +156,7 @@ Completa primero los ejercicios 7.1.1, 7.1.2, 7.2.1, 7.3.1 y 7.5.1. Con eso tend
 > para encadenar fórmulas (por ejemplo, `Remove(ColCarrito; galCarrito.Selected);; Notify("Listo")`). Este módulo escribe
 > la notación en inglés (`,` y `;`). Ver [Interfaz en español e inglés](/recursos/interfaz-espanol-ingles).
 
-**Dónde va:** pantalla `scrInicio` > selecciona `galSolicitudes` (en **Tree view**, la Gallery completa, no una etiqueta de dentro) > propiedad `Items`. Reemplaza la fórmula `Search` del Módulo 3 por esta:
+**Dónde va:** pantalla `scrInicio` > selecciona `galSolicitudes` (en **Tree view**, la Gallery completa, no una etiqueta de dentro) > propiedad `Items`. Reemplaza la fórmula `Search` del Módulo 3 por esta (si hiciste su reto, el filtro por asignado se pierde; si quieres conservarlo, añádelo como una condición más):
 
 ```javascript
 // Gallery Items con filtros múltiples
@@ -257,7 +257,7 @@ If(
 )
 ```
 
-`Len(texto)` cuenta los caracteres de un texto. No hace falta revisar aquí la Categoría: es una columna requerida, así que si falta, `SubmitForm` no guarda y se ejecuta el `OnFailure` del formulario que configuraste en el Módulo 3.
+`Len(texto)` cuenta los caracteres de un texto. No hace falta revisar aquí la Categoría: es una columna requerida, así que si falta, `SubmitForm` no guarda y el formulario marca el campo en rojo, como viste en el Módulo 3.
 
 **Ejercicio 2: Switch para Iconos Dinámicos**
 

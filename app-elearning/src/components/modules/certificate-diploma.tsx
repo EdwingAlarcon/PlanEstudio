@@ -54,7 +54,7 @@ export function CertificateDiploma({ levelId, userName, date }: CertificateDiplo
       />
 
       <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-        Plan de Estudio Power Platform &amp; D365
+        Plan de Estudio Power Platform
       </p>
 
       <h1 className="font-serif text-3xl font-bold">Certificado de Finalización</h1>

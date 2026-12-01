@@ -915,7 +915,7 @@ export const INTERACTIVE_PRACTICES: InteractivePractice[] = [
     hints: [
       { id: "h1", content: "SubmitForm envía el guardado, pero no espera a saber si funcionó: la línea siguiente se ejecuta de inmediato." },
       { id: "h2", content: "El Form tiene dos propiedades pensadas para esto: una que se ejecuta cuando el guardado tiene éxito y otra cuando falla." },
-      { id: "h3", content: "Mueve el Navigate a la propiedad OnSuccess del Form y avisa con OnFailure o con Notify usando frmNueva.Error; así solo cambias de pantalla si se guardó." },
+      { id: "h3", content: "Mueve el Navigate a la propiedad OnSuccess del Form; así solo cambias de pantalla si se guardó. Si falta un campo requerido, el formulario lo marca y no envía nada; OnFailure, con Notify y frmNueva.Error, avisa cuando Dataverse rechaza el guardado." },
     ],
     relatedModuleIds: [3],
     relatedLabIds: ["LAB-003"],
