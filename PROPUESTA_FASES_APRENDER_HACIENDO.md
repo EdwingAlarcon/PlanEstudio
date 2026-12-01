@@ -1672,6 +1672,19 @@ simulador ya no existen: antes de presentar PL-900, el alumno debe leer el recur
 5. No tocar el Caso Real (el diagnóstico de caso cita sus hechos).
 6. Prueba simulada de cada tanda antes de subir.
 
+### 17.2 Recorte del Módulo 2 (2026-12-01)
+
+De 6.262 a unas 3.400 palabras (unas 2.800 de flujo antes del Caso Real). Algo por encima de la meta a propósito: los
+Módulos 3 a 7 construyen sobre la tabla de este módulo (solución y publisher `sit`, SLA Horas, Categoría Detallada,
+"Práctica 2.1, Paso 1, punto 7"), así que se conservan todos los pasos de construcción y se quitó lo repetido: el glosario
+"Otras palabras" (lo necesario pasó a Conceptos Clave), las notas de organización, la sección de capturas que repetía las
+tablas de evidencia y el cierre doble con el Lab 02 (queda una línea). Conceptos añadidos porque el quiz o las prácticas
+los usaban sin explicar: Currency, Yes/No, notación 1:N/N:1/N:N, cardinalidad, formulario, global choice y subcuadrícula,
+y el orden de carga padre antes que hijo. Criterios de validación reescritos, siguen siendo 7. Quiz y Caso Real sin
+cambios. Prueba simulada (un evaluador sin contexto; simulación, no una persona real): 9 hallazgos aplicados (Choice >
+Choice y no Choices, dónde está Edit filters, nombre y Type de la regla, entre otros). Sin verificar de nuevo en Learn.
+Pendiente menor: el Módulo 4 llama **Multiple lines of text** al tipo que el Módulo 2 llama **Multiline Text**.
+
 ## 18. Pulido de la interfaz (2026-11-27)
 
 Con el plugin `unslop` (diagnóstico de 9 pantallas): poco "aspecto de IA", pero cada pantalla decía demasiado y repetía.
