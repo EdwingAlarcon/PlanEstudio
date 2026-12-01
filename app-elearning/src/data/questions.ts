@@ -31,15 +31,15 @@ const MODULE_QUESTIONS: Record<number, RawQuestion[]> = {
     },
     {
       type: "single",
-      prompt: "Tu equipo quiere construir una solución y desplegar cambios con control entre desarrollo, pruebas y producción. ¿Qué estructura de ambientes es la más alineada con buenas prácticas?",
+      prompt: "Un compañero quiere probar un cambio sin tocar lo que la gente usa cada día. ¿Qué tipo de ambiente le conviene?",
       options: [
-      "Un único ambiente de producción donde analistas y usuarios finales prueban y publican",
-      "Ambientes separados de Dev, Test/Sandbox y Prod con promoción controlada mediante soluciones",
-      "Un ambiente personal por desarrollador como sustituto permanente de producción",
-      "Solo un Sandbox compartido, porque producción puede actualizarse manualmente"
+      "Production",
+      "El ambiente default de la organización",
+      "Sandbox",
+      "Cualquiera: el tipo de ambiente no importa"
       ],
-      answer: [1],
-      explanation: "Separar Dev, Test/Sandbox y Prod reduce riesgo y permite validar antes de publicar, especialmente cuando se usan soluciones como contenedores ALM. Trabajar directamente en producción o depender solo de ambientes personales no ofrece trazabilidad ni control de promoción.",
+      answer: [2],
+      explanation: "Sandbox es el ambiente para pruebas; Production es el de uso real y el default lo comparte toda la organización.",
     },
     {
       type: "single",
@@ -117,10 +117,10 @@ const MODULE_QUESTIONS: Record<number, RawQuestion[]> = {
       type: "single",
       prompt: "La app, el flujo de aprobación y el informe usan las solicitudes de compra. ¿Dónde conviene que estén los datos?",
       options: [
-      "En una hoja de Excel distinta para cada herramienta",
+      "En un archivo de Excel que cada herramienta copia cuando lo necesita",
       "En una sola tabla de Dataverse que usan las tres",
-      "Dentro del informe de Power BI",
-      "En el correo de cada aprobador"
+      "En el informe de Power BI, y la app y el flujo leen de él",
+      "En una tabla distinta para la app, el flujo y el informe"
       ],
       answer: [1],
       explanation: "Dataverse es la base de datos común: una sola tabla como fuente evita copias que se contradicen.",
@@ -129,9 +129,9 @@ const MODULE_QUESTIONS: Record<number, RawQuestion[]> = {
       type: "single",
       prompt: "Creaste una tabla, pero tu compañera no la ve cuando abre make.powerapps.com. ¿Qué revisarías primero?",
       options: [
-      "Que su navegador sea el mismo que el tuyo",
-      "Que la tabla tenga más de 5 registros",
-      "Que Power BI esté instalado",
+      "Si la tabla ya tiene registros",
+      "Si ella tiene Power BI además de Power Apps",
+      "Si la tabla usa un conector Premium",
       "Qué ambiente tiene seleccionado cada una arriba a la derecha"
       ],
       answer: [3],
@@ -165,10 +165,10 @@ const MODULE_QUESTIONS: Record<number, RawQuestion[]> = {
       type: "single",
       prompt: "¿Por qué no conviene practicar en el ambiente default de la organización?",
       options: [
-      "Porque no admite Power Apps",
+      "Porque no admite tablas de Dataverse propias en ningún caso",
       "Porque es compartido: tus pruebas se mezclan con las de todos y no las controlas",
-      "Porque caduca a los 30 días",
-      "Porque solo permite leer datos"
+      "Porque caduca a los 30 días, igual que un Trial",
+      "Porque solo los administradores pueden entrar"
       ],
       answer: [1],
       explanation: "El ambiente default lo comparte toda la organización; para practicar se usa un ambiente propio y aislado.",
